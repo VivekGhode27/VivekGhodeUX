@@ -87,3 +87,9 @@ if(!calm&&'IntersectionObserver' in window){
   items.forEach(e=>io.observe(e));
 }
 }
+
+/* Visitor counts (Vercel Web Analytics). Runs on the live site only. */
+if(location.hostname==='vivekdesign.vercel.app'){
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.append(s);
+}
