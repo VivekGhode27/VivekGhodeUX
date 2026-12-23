@@ -1,80 +1,231 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="redSling case study by Vivek Ghode,  simplifying complex enterprise workflows through product design and systems thinking." />
-  <meta name="theme-color" content="#1146e8" />
-  <title>redSling Case Study,  Vivek Ghode</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231146e8'/%3E%3Cpath d='M15 18h10l7 24 7-24h10L38 50H26z' fill='%23d9ff3f'/%3E%3C/svg%3E">
-  <style>
-    :root{--blue:#1146e8;--blue-dark:#0c35b5;--ink:#101114;--paper:#f7f7f2;--white:#fff;--lime:#d9ff3f;--muted:#606269;--line:rgba(16,17,20,.18);--pad:clamp(1.25rem,5vw,5.5rem)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:16px;line-height:1.6}a{color:inherit;text-decoration:none}::selection{background:var(--lime)}.wrap{width:min(1320px,100%);margin:auto;padding-inline:var(--pad)}
-    .nav{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid rgba(255,255,255,.3);padding-inline:var(--pad);color:#fff;position:relative;z-index:2}.brand{font:800 1.2rem Manrope}.nav-links{display:flex;gap:1.8rem;font-size:.9rem}.nav-back{justify-self:end;font-weight:700;font-size:.85rem}.nav a:hover{color:var(--lime)}
-    .hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:88px 88px,12.5% 100%;pointer-events:none}.hero-inner{position:relative;padding-block:clamp(5rem,10vw,9rem) 4rem}.kicker,.section-no,.meta-label{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.kicker{color:var(--lime);margin-bottom:1.2rem}.hero h1{font:800 clamp(4.8rem,13vw,11rem)/.78 Manrope;margin:0;letter-spacing:-.085em}.hero h1 span{display:block;color:var(--lime)}.hero-lede{font:600 clamp(1.35rem,2.6vw,2.4rem)/1.15 Manrope;letter-spacing:-.035em;max-width:25ch;margin:3rem 0 0}.hero-note{max-width:39rem;color:rgba(255,255,255,.72);font-size:1rem;margin:1.3rem 0 0}.snapshot{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.3);margin-top:4.5rem}.snap{padding:1.25rem 1.25rem 1.25rem 0;border-right:1px solid rgba(255,255,255,.3);min-height:105px}.snap:not(:first-child){padding-left:1.25rem}.snap:last-child{border-right:0}.snap b{display:block;margin-top:.5rem;font:600 1rem Manrope}.snap small{display:block;color:rgba(255,255,255,.62);margin-top:.35rem}
-    .reading{position:sticky;top:0;background:rgba(247,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}.reading .wrap{display:flex;gap:1.4rem;overflow:auto;padding-block:.9rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.reading a:hover{color:var(--blue)}
-    section{scroll-margin-top:70px;padding-block:clamp(5rem,9vw,8.5rem);border-bottom:1px solid var(--line)}.section-grid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,3fr);gap:clamp(2rem,8vw,9rem)}.section-no{color:var(--blue)}h2{font:700 clamp(2.5rem,5.5vw,5.6rem)/.94 Manrope;letter-spacing:-.06em;margin:0 0 2rem;max-width:14ch}h3{font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 Manrope;letter-spacing:-.025em;margin:0 0 .7rem}.lead{font-size:clamp(1.15rem,1.8vw,1.4rem);max-width:46rem;color:#313238}.body-copy{max-width:48rem;color:var(--muted)}.body-copy p{margin:0 0 1rem}.evidence{margin-top:2rem;border-left:4px solid var(--lime);background:#fff;padding:1.2rem 1.4rem;max-width:48rem}.evidence b{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}.evidence p{margin:0;color:#505259}
-    .problem{background:#fff}.problem-map{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}.problem-card{background:var(--paper);padding:1.5rem;min-height:210px}.problem-card span{display:block;color:var(--blue);font:700 .72rem monospace;margin-bottom:2.5rem}.problem-card p{color:var(--muted);margin:0}.problem-card .slot{color:#76787f;font-style:italic}
-    .decision-band{background:var(--ink);color:#fff}.decision-band .section-no{color:var(--lime)}.decision-band .body-copy{color:#bec0c8}.decision-list{margin-top:3rem;border-top:1px solid rgba(255,255,255,.2)}.decision{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid rgba(255,255,255,.2)}.decision b{font:600 1.08rem Manrope}.decision p{margin:0;color:#bec0c8}.decision em{font-style:normal;color:var(--lime)}
-    .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}.flow-step{border:1px solid var(--ink);background:#fff;min-height:250px;padding:1.3rem;display:flex;flex-direction:column}.flow-step .num{font:700 .75rem monospace;color:var(--blue)}.flow-step .wire{flex:1;margin:1.5rem 0;border:1px solid var(--line);background:linear-gradient(135deg,#f2f3f7,#fff);display:grid;place-items:center;color:#777;font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.08em}.flow-step p{font-size:.9rem;color:var(--muted);margin:0}.image-slot{min-height:clamp(330px,52vw,700px);background:var(--blue);color:#fff;border:1px solid var(--ink);box-shadow:12px 12px 0 var(--ink);display:grid;place-items:center;text-align:center;padding:2rem;margin-top:3.5rem}.image-slot b{font:700 clamp(1.5rem,3vw,2.5rem) Manrope}.image-slot small{display:block;color:rgba(255,255,255,.7);margin-top:.5rem}
-    .outcome{background:var(--blue);color:#fff}.outcome .section-no{color:var(--lime)}.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28);margin-top:3rem}.metric{background:var(--blue);padding:1.6rem;min-height:190px}.metric strong{display:block;font:700 clamp(2rem,4vw,4.5rem)/1 Manrope;color:var(--lime);letter-spacing:-.05em}.metric span{display:block;margin-top:1rem;color:rgba(255,255,255,.74)}
-    .next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}.next ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.next li{padding:1rem 0;border-bottom:1px solid var(--line)}.next li:before{content:"→";color:var(--blue);font-weight:700;margin-right:.8rem}.cta{background:var(--ink);color:#fff;padding-block:clamp(4rem,8vw,7rem)}.cta .wrap{display:flex;justify-content:space-between;gap:3rem;align-items:end}.cta h2{margin:0}.cta a{border-bottom:2px solid var(--lime);font-weight:700;padding-bottom:.25rem}.footer{display:flex;justify-content:space-between;gap:2rem;padding:1.5rem var(--pad);background:#08090b;color:#aaa;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-    .hero-inner{padding-block:clamp(3rem,6vw,5rem) 2.5rem}.hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);align-items:center;gap:clamp(2.5rem,6vw,6rem)}.hero-copy{min-width:0}.hero h1{font-size:clamp(4.1rem,7.2vw,8.2rem);line-height:1;letter-spacing:-.09em;white-space:nowrap}.hero h1 span{display:inline;color:var(--lime)}.hero-lede{margin-top:2.5rem;max-width:22ch}.hero-note{max-width:34rem}.hero-visual{background:#f8f9fc;color:var(--ink);padding:clamp(1.25rem,2.5vw,2rem);border:1px solid rgba(255,255,255,.55);box-shadow:18px 18px 0 rgba(4,29,133,.52);transform:rotate(1deg)}.visual-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #d9dce5;padding-bottom:1rem;font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#5a6271}.visual-top i{width:9px;height:9px;border-radius:50%;background:var(--blue);display:block}.visual-title{font:700 clamp(1.25rem,2vw,1.8rem)/1.2 Manrope;margin:1.6rem 0;color:#182037;letter-spacing:-.045em}.journey{list-style:none;padding:0;margin:0;border-left:1px solid #b9c2d5}.journey li{position:relative;margin-left:1rem;padding:0 0 1.15rem 1.2rem}.journey li:before{content:"";position:absolute;left:-1.34rem;top:.35rem;width:.65rem;height:.65rem;background:var(--blue);border:3px solid #f8f9fc;border-radius:50%;box-shadow:0 0 0 1px var(--blue)}.journey li:last-child{padding-bottom:0}.journey b{display:block;font:700 1rem Manrope;letter-spacing:-.025em}.journey small{display:block;color:#647084;font-size:.82rem;margin-top:.1rem}.journey .optional:before{background:#f8f9fc}.journey .destination{background:var(--lime);padding:1rem 1.2rem;margin-top:.2rem;margin-left:.5rem}.journey .destination:before{left:-.84rem;top:1.2rem;background:var(--blue)}.journey .destination small{color:#334013}.snapshot{margin-top:4rem}
-    @media(max-width:900px){.hero-layout{grid-template-columns:1fr}.hero-visual{max-width:640px;transform:none}.hero h1{font-size:clamp(3.6rem,11vw,7rem)}.hero-lede{max-width:30ch}}
-    @media(max-width:800px){.nav{grid-template-columns:1fr auto}.nav-links{display:none}.snapshot,.problem-map,.flow,.outcome-grid{grid-template-columns:1fr}.snap{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);padding-left:0!important}.section-grid,.decision,.next{grid-template-columns:1fr}.decision{gap:.5rem}.cta .wrap{align-items:start;flex-direction:column}.image-slot{box-shadow:7px 7px 0 var(--ink)}.footer{flex-direction:column}}
-    @media(max-width:480px){.hero h1{font-size:clamp(2.9rem,12vw,4.5rem)}.hero-lede{margin-top:1.5rem}.hero-visual{box-shadow:8px 8px 0 rgba(4,29,133,.52)}.hero-layout{gap:2.5rem}}
-    .hero-visual{background:transparent;border:0;box-shadow:none;transform:none;padding:0;display:grid;gap:1rem}.comparison-before,.comparison-after{padding:clamp(1.25rem,2.5vw,2rem)}.comparison-before{border:1px solid rgba(255,255,255,.35);background:rgba(7,35,144,.42);color:#fff}.comparison-after{background:#f8f9fc;color:#172039;box-shadow:12px 12px 0 rgba(4,29,133,.55)}.comparison-label{display:block;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin-bottom:.8rem}.comparison-before .comparison-label{color:#c7d2f6}.comparison-after .comparison-label{color:#3256aa}.comparison-before p,.comparison-after p{font:700 clamp(1.15rem,1.8vw,1.55rem)/1.25 Manrope;letter-spacing:-.04em;margin:0;max-width:24ch}.comparison-after p{font-size:clamp(1.3rem,2.1vw,1.85rem)}.comparison-detail{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.35rem}.comparison-detail span{display:inline-block;border:1px solid #b6c7ed;color:#204394;padding:.3rem .55rem;font-size:.8rem;font-weight:700}.comparison-after small{display:block;color:#54647d;font-size:.82rem;margin-top:1.15rem}.comparison-arrow{font:800 1.3rem Manrope;color:var(--lime);padding-left:1rem;line-height:1}
-    .decision-band .lead,.outcome .lead{color:#fff}.decision-band .evidence{background:#25272d;color:#fff;border-color:var(--lime)}.decision-band .evidence b,.decision-band .evidence p{color:#fff}.flow-step .wire{font-size:.86rem;letter-spacing:0;text-transform:none;color:#203d8c;font-family:Manrope,sans-serif;background:#eef3ff}.outcome-grid .metric strong{font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.2;letter-spacing:-.03em}.outcome-grid .metric span{font-size:1rem}
-    .ui-evidence{margin:3rem 0 0}.ui-evidence-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:.75rem}.ui-evidence-header b{font:800 .75rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b0182a}.ui-evidence-header span{color:var(--muted);font-size:.9rem}.ui-crop{width:100%;aspect-ratio:1.4;border:1px solid var(--line);background-color:#fff;background-repeat:no-repeat}.ui-crop-before{background-image:url('assets/redsling-before-project-setup.png');background-size:210% auto;background-position:47% 83%}.ui-crop-after{background-image:url('assets/redsling-after-project-settings.png');background-size:120% auto;background-position:25% 59%}.ui-evidence figcaption{font-size:.92rem;line-height:1.5;color:var(--muted);margin-top:.9rem;max-width:65ch}.ui-evidence figcaption strong{color:var(--ink)}
-  </style>
-  <link rel="stylesheet" href="motion.css">
-  <script src="motion.js" defer></script>
-  <link rel="stylesheet" href="portfolio.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>redSling Builder case study · Vivek Ghode</title>
+<meta name="claude:search" content="A product design case study about adding an AI prompt to project creation in a no-code B2B tool. Readers swipe through the six-screen flow, see the old screen, the decisions, a chart of who chose the prompt or the form in testing, and before and after changes.">
+<meta name="description" content="I designed an AI-first way to create a project in RedSling Builder. Testing with customers showed who the prompt is for, and who still wants the form.">
+<meta property="og:title" content="redSling Builder case study · Vivek Ghode">
+<meta property="og:description" content="I designed an AI-first way to create a project in RedSling Builder. Testing with customers showed who the prompt is for, and who still wants the form.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Vigy_27">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>{const r=document.documentElement;r.classList.add('js');try{const t=localStorage.getItem('vigy-theme');if(t)r.dataset.mode=t}catch(e){}r.classList.toggle('is-dark',(r.dataset.mode||r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Primary navigation"><a class="site-name" href="index.html">Vivek Ghode</a><div class="site-links"><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a></div><a class="site-connect" href="https://cal.com/vivek-ghode" target="_blank" rel="noopener">Let’s connect</a></nav>
-  <header class="hero" id="top">
-    
-    <div class="wrap hero-inner">
-      <div class="hero-layout">
-        <div class="hero-copy"><div class="kicker">Selected work · B2B SaaS</div><h1>red<span>Sling.</span></h1><p class="hero-lede">A clearer way to create a project and reach its dashboard.</p><p class="hero-note">I brought scattered setup tasks into one guided journey, with skippable steps and progress cues for users who need to move forward.</p></div>
-        <div class="hero-visual" aria-label="Project-creation redesign, before and after"><div class="comparison-before"><span class="comparison-label">Before / Fragmented</span><p>Project setup spread across different places.</p></div><div class="comparison-arrow" aria-hidden="true">↓</div><div class="comparison-after"><span class="comparison-label">Now / Guided</span><p>One clear path to the project dashboard.</p><div class="comparison-detail"><span>Essentials first</span><span>Optional details later</span></div></div></div>
-      </div>
-      <div class="snapshot" aria-label="Project snapshot">
-        <div class="snap"><span class="meta-label">My role</span><b>UX / Product Designer</b><small>Led the redesign</small></div>
-        <div class="snap"><span class="meta-label">Product</span><b>Enterprise B2B SaaS</b><small>Project setup experience</small></div>
-        <div class="snap"><span class="meta-label">Scope</span><b>Research → handoff</b><small>Journey, IA and interaction</small></div>
-        <div class="snap"><span class="meta-label">Output</span><b>Guided creation flow</b><small>Required and optional steps</small></div>
-      </div>
+<div class="haze" aria-hidden="true"></div>
+<header class="topbar" id="topbar"><div class="wrap">
+<nav aria-label="Main">
+  <ul>
+    <li><a href="index.html#work" aria-current="true">Work</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-r">
+    <div class="icons">
+      <a href="https://x.com/Vigy_27" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/vivek-ghode27/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.35h-4v-4.75c0-1.13-.02-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52v4.83h-4v-11Z"/></svg></a>
+      <a href="https://www.instagram.com/vigy.ux/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+      <button class="tgl" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="7" cy="12" r="2.5"/></svg></button>
     </div>
-  </header>
+    <a class="ncta" href="https://cal.com/vivek-ghode">Contact</a>
+  </div>
+</nav>
+</div></header>
 
-  <nav class="reading" aria-label="Case study sections"><div class="wrap"><a href="#snapshot">Snapshot</a><a href="#problem">Problem</a><a href="#role">Role</a><a href="#decisions">Decisions</a><a href="#experience">Experience</a><a href="#delivery">Delivery</a><a href="#outcome">Outcome</a><a href="#learning">Learning</a><a href="#tradeoffs">Trade-offs</a></div></nav>
+<main class="wrap">
+<article>
+<header class="case-top">
+  <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All work</a>
+  <h1>I tried to replace a form with AI. The form won.</h1>
+  <p class="lead">Every project in RedSling, a no-code app platform, begins on one screen. I set out to replace that screen with a single sentence. Then I watched customers use it, and they taught me what I had missed.</p>
+  <dl class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><dt>Role</dt><dd>UX/UI designer: audit, testing</dd></div>
+    <div><dt>Tested with</dt><dd>Existing customers, newer and long-standing</dd></div>
+  </dl>
+  <div class="cta"><a class="btn" href="#try">Try the prototype</a></div>
+</header>
 
-  <main>
-    <section id="snapshot"><div class="wrap section-grid"><div class="section-no">Snapshot</div><div><h2>The case in one minute.</h2><p class="lead">Project creation was fragmented: users had no clear sequence from starting a project to reaching its dashboard.</p><div class="body-copy"><p>I led the wider redSling redesign across research, journey mapping, information architecture and developer handoff. This case study focuses on the project-creation journey: grouping related setup, distinguishing essential from optional details, and making progress visible.</p></div></div></div></section>
+<section class="sec prose">
+  <h2>The start</h2>
+  <h3>It began with a screen that asked too much, too soon</h3>
+  <p>Open RedSling to make your first app and you met this. It looked like a settings page. It wanted dates, backups and a project to clone, before there was a project at all. 44% of its fields couldn't be used yet.</p>
+  <figure class="wide">
+    <div class="frame pan"><img src="assets/builder-old.webp" width="1206" height="887" alt="Old create screen: a dark settings page with unlabelled icon tabs, a long form and overall completion at zero percent"></div>
+    <figcaption>The old create screen. Finish it, and it still told you “Overall Completion 0%”.</figcaption>
+  </figure>
+  <p style="margin-top:32px">The odd part was at the bottom of a long settings page. RedSling already had an AI feature that could build an app from a brief. It was switched off, and easy to miss.</p>
+  <p>This one screen mattered more than it looked. Each plan includes a limited number of projects, so when starting one gets easier, I expect customers to make more of them and need larger plans.</p>
+</section>
 
-    <section class="problem" id="problem"><div class="wrap section-grid"><div class="section-no">Problem + stakes</div><div><h2>Creating a project had no clear path.</h2><p class="lead">The previous experience did not guide users step by step from project setup to the dashboard.</p><div class="body-copy"><p>Related information lived across separate flows. Users had to leave creation, find another area, and work out what still needed to be completed. The interface gave little indication of how much setup remained.</p></div><div class="problem-map"><article class="problem-card"><span>NO GUIDANCE</span><h3>The next step was unclear</h3><p>There was no structured sequence showing what was needed before a project could begin.</p></article><article class="problem-card"><span>FRAGMENTED SETUP</span><h3>Related tasks lived apart</h3><p>Users had to jump between areas to finish parts of the same project setup.</p></article><article class="problem-card"><span>LOW VISIBILITY</span><h3>Progress was hard to judge</h3><p>It was difficult to tell what was complete, what remained, and what could wait.</p></article></div><figure class="ui-evidence"><div class="ui-evidence-header"><b>Before</b><span>Original project-creation screen</span></div><div class="ui-crop ui-crop-before" role="img" aria-label="Original redSling project-creation screen with six setup tabs and Base URL fields"></div><figcaption><strong>What made setup hard:</strong> six tabs sat above the form, without a clear distinction between essential details and work that could wait.</figcaption></figure></div></div></section>
+<section class="sec prose">
+  <h2>The idea</h2>
+  <h3>What if you could just say what you want to build?</h3>
+  <p>That became the design. You describe the app in your own words. RedSling shows what it understood, turns it into a plan, and creates nothing until you say yes. A much shorter form waits one tap away, and anything you've written comes with you.</p>
+  <figure>
+    <ol class="reel" tabindex="0" aria-label="The new flow in six screens">
+    <li><div class="frame"><img src="assets/builder-1-describe.webp" width="916" height="687" alt="Prompt screen asking what do you want to build"></div><b>Say it.</b> One box, with starters for anyone who does not know how to begin.</li>
+    <li><div class="frame"><img src="assets/builder-2-check.webp" width="916" height="687" alt="Prompt with highlighted words and a question about which project to start with"></div><b>See what was understood.</b> Recognised words light up. If you need both web and mobile, it asks which comes first.</li>
+    <li><div class="frame"><img src="assets/builder-3-manual.webp" width="916" height="687" alt="Short setup form filled in from the prompt"></div><b>Or take the form.</b> It arrives already filled in from your description.</li>
+    <li><div class="frame"><img src="assets/builder-4-plan.webp" width="916" height="687" alt="Plan screen warning that the database is already in use"></div><b>Approve the plan.</b> A database that is already in use gets a clear warning first.</li>
+    <li><div class="frame"><img src="assets/builder-5-build.webp" width="916" height="687" alt="Build progress popup listing finished and current steps"></div><b>Watch it being built.</b> Each step uses your own words, and you can leave it running.</li>
+    <li><div class="frame"><img src="assets/builder-6-ready.webp" width="916" height="687" alt="Popup saying the web app is ready"></div><b>Start using it.</b> The success message offers the next useful step.</li>
+    </ol>
+    <div class="reel-nav"><button type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="mono" aria-live="polite">1 of 6</span></div>
+  </figure>
+</section>
 
-    <section id="role"><div class="wrap section-grid"><div class="section-no">My role + reality</div><div><h2>I redesigned project creation as one guided journey.</h2><p class="lead">As the UX / Product Designer, I mapped the journey, structured the information, designed the interactions and prepared the flow for developer handoff.</p><div class="body-copy"><p>I organised essential information into clear steps and made some setup details skippable so users could reach the dashboard without being blocked by information they might not have yet.</p></div></div></div></section>
+<section class="sec prose">
+  <h2>Making it</h2>
+  <h3>AI drew the screens. I decided what they had to be.</h3>
+  <p>I chose to generate this interface with AI, because it let me judge real, working screens instead of guessing from static ones. But AI only answers the question you give it. So most of my work went into the question.</p>
+  <ul class="list">
+    <li><b>I gave it the problem</b>My audit of the old flow, and the rules of the product: a project is either web or mobile, never both. Two projects can share a database. AI credits are shared across a licence.</li>
+    <li><b>I gave it the idea</b>A prompt that turns words into settings, starters you can tap, and a way to switch to the form halfway without losing anything.</li>
+    <li><b>I gave it a design system</b>One ink colour, one typeface, one set of corners and touch targets of at least 44px. Every screen had to be built from the same parts.</li>
+  </ul>
+  <figure class="wide">
+    <div class="sheet">
+      <div><h4>Colour</h4><div class="sw"><i style="background:#18181b"></i><i style="background:#5f5f66"></i><i style="background:#c9c9ce"></i><i style="background:#f4f4f5"></i><i style="background:#ffffff"></i></div><small>Neutral by default, so colour can mean something.</small></div>
+      <div><h4>Type</h4><div class="big">Inter</div><small>Medium for titles, semibold for actions. 15px for most text.</small></div>
+      <div><h4>Actions</h4><div class="bt"><span class="k">Create project</span><span>Change</span></div><small>Black is the one next step. White is everything else.</small></div>
+      <div><h4>Status</h4><div class="msg" style="background:#fdf3f2;color:#b42318">Something failed</div><div class="msg" style="background:#fff3d6;color:#6b4700;margin:0">Needs a decision</div><small>The only place colour appears.</small></div>
+    </div>
+    <figcaption>The system behind every screen in this project.</figcaption>
+  </figure>
+  <p style="margin-top:40px">Then I kept sending it back. This one screen went through seven versions before I chose the look: light, with soft gradients and shadow.</p>
+  <figure class="wide">
+    <ol class="takes">
+    <li><div class="frame"><img src="assets/version-1-blue.webp" width="916" height="687" alt="Dark with blue version of the prompt screen"></div><b>Dark with blue.</b> The first direction.</li>
+    <li><div class="frame"><img src="assets/version-2-red.webp" width="916" height="687" alt="Brand red version of the prompt screen"></div><b>Brand red.</b> Red also means danger, so it said two things at once.</li>
+    <li><div class="frame"><img src="assets/version-3-dark.webp" width="916" height="687" alt="Dark and neutral version of the prompt screen"></div><b>Dark and neutral.</b> Calmer, with a clearer order.</li>
+    <li><div class="frame"><img src="assets/version-4-flat.webp" width="916" height="687" alt="Light and flat version of the prompt screen"></div><b>Light and flat.</b> Easier to read, but every box weighed the same.</li>
+    <li class="won"><div class="frame"><img src="assets/version-5-final.webp" width="916" height="687" alt="The one I chose version of the prompt screen"></div><b>The one I chose.</b> Soft shadow lifts the question that needs an answer, and everything else stays quiet.</li>
+    </ol>
+  </figure>
+  <p style="margin-top:40px">Some of what came back looked right and worked badly. These are the calls I made:</p>
+  <ul class="list">
+    <li><b>No suggestions while typing</b>They pulled attention away from writing. RedSling now shows what it understood only after you press Continue.</li>
+    <li><b>No spinner</b>“Structuring the database”, with your own table names under it, shows it was listening. “Thinking…” doesn't.</li>
+  </ul>
+  <figure class="wide">
+    <div class="frame"><img src="assets/builder-conflict.webp" width="718" height="420" alt="Two conflicting phrases highlighted in a prompt, with two ways to resolve them"></div>
+    <figcaption>When two requests clash, RedSling points at the exact words and offers two ways out.</figcaption>
+  </figure>
+</section>
 
-    <section class="decision-band" id="decisions"><div class="wrap section-grid"><div class="section-no">Insight → decision</div><div><h2>Guided, but not restrictive.</h2><p class="lead">The design keeps related setup in one place and separates what must be done now from what can be finished later.</p><div class="decision-list"><div class="decision"><b>Make the journey visible</b><p>I introduced clear steps so users could understand where they were and what came next.</p></div><div class="decision"><b>Keep project setup together</b><p>I brought related information into one flow, reducing the need to leave creation and search elsewhere.</p></div><div class="decision"><b>Allow safe deferral</b><p>Optional details could be skipped and completed after the core project was created.</p></div><div class="decision"><b>Reinforce completion</b><p>Short supporting text and progress cues help explain each step and show what remains.</p></div></div><div class="evidence"><b>The trade-off</b><p>Letting users defer non-essential details removes an early blocker, but creates follow-up work. The flow needs to make those unfinished details easy to find later.</p></div></div></div></section>
+<section class="sec prose">
+  <h2>The bad days</h2>
+  <h3>Then I designed for the moments when it fails</h3>
+  <p>An AI feature that only works when the AI works isn't finished. So every failure keeps your words safe and leaves you a way on.</p>
+  <figure class="wide">
+    <div class="pair">
+      <div><div class="frame"><img src="assets/builder-error.webp" width="575" height="287" alt="Error message saying the description could not be read, with try again and set up manually"></div><p><b>The AI fails.</b> It takes the blame and confirms your text is safe.</p></div>
+      <div><div class="frame"><img src="assets/builder-credits.webp" width="575" height="287" alt="Out of AI credits message with three ways to continue"></div><p><b>Credits run out.</b> The form still works, and your text comes along.</p></div>
+    </div>
+  </figure>
+</section>
 
-    <section id="experience"><div class="wrap section-grid"><div class="section-no">Experience</div><div><h2>From “where do I begin?” to a ready project.</h2><p class="lead">A visible sequence connects the essential details to the dashboard, while optional work can be completed later.</p><div class="flow"><article class="flow-step"><span class="num">START</span><div class="wire">Essential details</div><p>Begin with the information needed to create the project.</p></article><article class="flow-step"><span class="num">CONFIGURE</span><div class="wire">Guided setup</div><p>Keep related tasks together and show which steps are optional.</p></article><article class="flow-step"><span class="num">CONTINUE</span><div class="wire">Project dashboard</div><p>Move into the project, with skipped details available to finish later.</p></article></div><figure class="ui-evidence"><div class="ui-evidence-header"><b>Redesigned UI</b><span>Project Settings</span></div><div class="ui-crop ui-crop-after" role="img" aria-label="Redesigned redSling Project Settings screen showing overall completion, setup areas and project details together"></div><figcaption><strong>What changed in the interface:</strong> the Project Settings view brings progress and related setup areas together. This image shows the destination UI; the full creation journey also includes skippable steps before users arrive here.</figcaption></figure></div></div></section>
+<section class="sec prose">
+  <h2>The test</h2>
+  <h3>I expected the prompt to win. It didn't.</h3>
+  <p>I sat with existing customers and watched them create a project. 87% did it without help. But only 35% started with the prompt, and the longer someone had used RedSling, the less they wanted it.</p>
+  <div class="bars" role="group" aria-label="Prompt or form, by time on RedSling">
+    <div><div class="h">About 6 months<span>86% finished without help</span></div><div class="t"><span class="a" style="flex:71">71%</span><span class="f" style="flex:29">29%</span></div></div>
+    <div><div class="h">About 2 years<span>80% finished without help</span></div><div class="t"><span class="a" style="flex:20">20%</span><span class="f" style="flex:80">80%</span></div></div>
+    <div><div class="h">More than 3 years<span>100% finished without help</span></div><div class="t"><span class="a" style="flex:17">17%</span><span class="f" style="flex:83">83%</span></div></div>
+  </div>
+  <div class="key"><span class="p">Started with the prompt</span><span>Started with the form</span></div>
+  <figcaption>Moderated prototype test. The groups were small, so read these as a direction, not a precise measure.</figcaption>
+</section>
 
-    <section id="delivery"><div class="wrap section-grid"><div class="section-no">Delivery + system</div><div><h2>Carrying the logic through to delivery.</h2><p class="lead">The handoff needed to preserve the flow’s behaviour, not just its appearance.</p><div class="body-copy"><p>I prepared the redesigned experience for developer handoff as part of the wider redSling redesign. Required and optional steps, progress cues, supporting guidance and the route into the dashboard all needed to remain consistent.</p></div></div></div></section>
+<section class="sec prose">
+  <h2>The turn</h2>
+  <h3>The form was never the backup</h3>
+  <p>An earlier, smaller round had already told me why. People used to forms saw the empty box as more typing. They said they'd use it when they didn't have a clear idea yet.</p>
+  <p>I had built the prompt as the main road and the form as the way out. They were two roads, for two kinds of people. The form suits someone who knows what they want. The prompt helps someone still working it out.</p>
+</section>
 
-    <section class="outcome" id="outcome"><div class="wrap section-grid"><div class="section-no">Outcome</div><div><h2>A clearer flow was designed. Its impact is still to be measured.</h2><p class="lead">The documented output is the guided project-creation journey and its handoff. I do not yet have verified post-launch or usability results for this flow.</p><div class="outcome-grid"><div class="metric"><strong>Task success</strong><span>Can users create a project and reach its dashboard without searching elsewhere?</span></div><div class="metric"><strong>Time and friction</strong><span>How long does setup take, and where do users pause or backtrack?</span></div><div class="metric"><strong>Follow-up</strong><span>Can users find and complete the optional details they deferred?</span></div></div></div></div></section>
+<section class="sec prose">
+  <h2>The second version</h2>
+  <h3>So I stopped choosing for them</h3>
+  <p>The form now opens first for experienced customers, and the prompt for newer ones. After that, RedSling remembers what you picked. Then I went after each place where someone had slowed down.</p>
+  <figure class="wide">
+    <div class="pair">
+      <div><div class="frame"><img src="assets/builder-prompt-before.webp" width="582" height="485" alt="Tested prompt screen with an empty box and three starters"></div><p><b>Before.</b> An empty box looked like more typing.</p></div>
+      <div><div class="frame"><img src="assets/builder-prompt-after.webp" width="1164" height="970" alt="Revised prompt screen where tapped answers write the sentence"></div><p><b>After.</b> A few taps can write the sentence for you.</p></div>
+    </div>
+  </figure>
+  <figure class="wide">
+    <div class="pair">
+      <div><div class="frame"><img src="assets/builder-db-before.webp" width="582" height="441" alt="Tested plan screen with two large database options"></div><p><b>Before.</b> The database choice stopped someone from finishing alone.</p></div>
+      <div><div class="frame"><img src="assets/builder-db-after.webp" width="582" height="441" alt="Revised plan screen with the recommended database already chosen"></div><p><b>After.</b> The recommended option is chosen, with a Change button.</p></div>
+    </div>
+  </figure>
+</section>
 
-    <section id="learning"><div class="wrap next"><div><div class="section-no">Learning + next move</div><h2>Structure should make work feel lighter.</h2><p class="body-copy">A step-by-step flow helps only if it reduces uncertainty without adding unnecessary work. I would test the minimum path to the dashboard and check whether deferred details remain easy to find afterward.</p></div><ul><li>Keep related setup in one journey</li><li>Make required and optional work explicit</li><li>Test the return path for skipped details</li></ul></div></section>
-    <section class="problem" id="tradeoffs"><div class="wrap section-grid"><div class="section-no">Trade-offs</div><div><h2>Structure without blocking progress.</h2><p class="lead">The guided flow introduces clear steps and optional setup. Each choice also creates a trade-off to test.</p><div class="problem-map"><article class="problem-card"><span>STEPS VS SPEED</span><h3>A clearer path adds screens</h3><p>Breaking setup into steps gives users orientation, but can feel slower than one long form. The flow keeps each step focused so progress remains visible.</p></article><article class="problem-card"><span>ONE PLACE VS COMPLEXITY</span><h3>Consolidation needs hierarchy</h3><p>Keeping related setup together reduces jumping between areas, but puts more choices in one journey. Grouping information and brief supporting text help prevent overload.</p></article><article class="problem-card"><span>FLEXIBILITY VS COMPLETENESS</span><h3>Skipping creates follow-up work</h3><p>Deferring non-essential details gets users to the dashboard sooner, but leaves an incomplete project to revisit. Which details are safe to defer needs validation with the team and users.</p></article></div></div></div></section>
-  </main>
+<section class="sec prose" id="try">
+  <h2>Your turn</h2>
+  <h3>Try the second version</h3>
+  <p>Describe any app you like, or step into one of these situations.</p>
+  <figure class="wide" data-proto>
+    <div class="starts" role="group" aria-label="Start the prototype from">
+      <button type="button" value="newer-user" aria-pressed="true">Newer customer</button>
+      <button type="button" value="experienced-user" aria-pressed="false">Experienced customer</button>
+      <button type="button" value="conflict" aria-pressed="false">A request that clashes</button>
+      <button type="button" value="database" aria-pressed="false">A shared database</button>
+      <button type="button" value="no-credits" aria-pressed="false">Out of AI credits</button>
+    </div>
+    <div class="frame proto"><iframe src="prototype/app.html#newer-user" title="RedSling Builder prototype" loading="lazy" scrolling="no"></iframe></div>
+    <figcaption class="under"><span>Sample data. Nothing you type is sent or saved.</span><span style="display:flex;gap:18px"><button type="button" data-again>Start again</button><button type="button" data-full>Open full screen</button></span></figcaption>
+  </figure>
+</section>
 
-  <section class="cta"><div class="wrap"><h2>Next project.</h2><a href="index.html#work">Explore selected work →</a></div></section>
-  <footer class="footer"><span>© 2026 Vivek Ghode</span><a href="mailto:vivekghode1339@gmail.com">vivekghode1339@gmail.com</a><a href="#top">Back to top ↑</a></footer>
+<section class="sec prose">
+  <h2>Where it stands</h2>
+  <h3>Less to fill in, and an honest list of what's left</h3>
+  <dl class="stats">
+    <div><dt>fewer fields in the form</dt><dd>56%</dd></div>
+    <div><dt>fewer fields with the prompt</dt><dd>89%</dd></div>
+    <div><dt>created a project without help</dt><dd>87%</dd></div>
+  </dl>
+  <ul class="list">
+    <li><b>Not tested yet</b>The second version, and people who have never used RedSling.</li>
+    <li><b>Not compared</b>I didn't test the old builder with the same people, so I can't say the new one is faster.</li>
+    <li><b>What I'd watch after launch</b>How many started projects get created, projects per account in 90 days, and how many accounts move to a larger plan.</li>
+  </ul>
+</section>
+
+<section class="sec prose">
+  <h2>What stayed with me</h2>
+  <h3>I was asking the wrong question</h3>
+  <p>I started with “How can AI replace the form?” Watching customers changed it to “Who is each one for?” Three things I'm taking into the next project:</p>
+  <ul class="list">
+    <li><b>New isn't better for everyone</b>The prompt helped people who were still working out their idea. For people who already knew what they wanted, it was extra typing.</li>
+    <li><b>Test the idea you're most sure of</b>I was sure the prompt would win. Watching people choose the form gave me a better second version.</li>
+    <li><b>AI makes screens, not decisions</b>It gave me real screens to judge quickly. Knowing what to ask for, and what to turn down, was still my job.</li>
+  </ul>
+</section>
+</article>
+
+<div class="next">
+  <a href="crickeroo.html">Next: Crickeroo, a 0→1 cricket app</a>
+  <div class="cta"><a class="btn dark" href="https://cal.com/vivek-ghode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Book a call</a></div>
+</div>
+</main>
+
+<div class="wrap">
+<footer>
+  <span>Designed &amp; built by Vigy</span>
+  <span class="links"><a href="https://x.com/Vigy_27">X</a><a href="https://www.linkedin.com/in/vivek-ghode27/">LinkedIn</a><a href="https://www.instagram.com/vigy.ux/">Instagram</a></span>
+</footer>
+</div>
+<div class="bfade" aria-hidden="true"></div>
+<script src="site.js"></script>
 </body>
 </html>
-
